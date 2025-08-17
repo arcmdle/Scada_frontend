@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { User as UserService } from './shared/services/user';
+
+
 
 @Component({
   selector: 'app-root',
@@ -8,5 +11,11 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
-  protected title = 'dashboard-scada-angular';
+constructor (private userService : UserService ) {
+} 
+ngOnInit() {
+  this.userService.fetchCurrentUser();
+  };
 }
+
+

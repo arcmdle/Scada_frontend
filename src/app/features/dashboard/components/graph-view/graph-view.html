@@ -1,0 +1,27 @@
+<div class="flex items-center justify-center p-6">
+    <div class="w-full max-w-6xl bg-base-100 text-base-content rounded-box shadow-md p-6">
+
+        <!-- Indicadores circulares -->
+        <div class="flex flex-wrap justify-center gap-6 mb-6">
+            <div class="text-center">
+                <div class="radial-progress bg-primary text-primary-content border-primary border-4"
+                    [style.--value]="tankService.setpoint()" role="progressbar">
+                    <span class="text-xs block">Setpoint</span>
+                    <span class="text-sm font-bold">{{ tankService.setpoint() }}</span>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <div class="radial-progress bg-primary text-primary-content border-primary border-4"
+                    [style.--value]="tankService.getCurrentLevel()" role="progressbar">
+                    <span class="text-xs block">Nivel</span>
+                    <span class="text-sm font-bold">{{ tankService.getCurrentLevel() }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráfico de línea -->
+        <app-line-graph [historial]="tankService.data()" [setPoint]="tankService.setpoint()" label="Nivel del Tanque"
+            unidad="cm" colorOk="#3B82F6" />
+    </div>
+</div>

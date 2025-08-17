@@ -1,0 +1,128 @@
+<div class="min-h-screen bg-base-200 p-6">
+    <!-- Encabezado de bienvenida -->
+    <header class="mb-8 text-center">
+        <h1 class="text-3xl font-bold text-primary">¡Bienvenido, {{ user().fullName }}!</h1>
+
+        <a routerLink="/dashboard" class="btn btn-wide btn-primary m-3 btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl">
+            Ir
+            al Panel de
+            Control</a>
+
+
+    </header>
+
+
+    <div class="flex flex-wrap justify-center gap-6">
+        <!-- Perfil de usuario -->
+        <section class="w-full max-w-sm">
+            <div class="card bg-base-100 shadow-xl">
+
+                <div class="card-body text-center">
+                    <!-- Avatar -->
+                    <div class="avatar mb-4">
+                        @if (user().loggedIn) {
+                        <div>
+                            <img [src]="user().avatarUrl" alt="Avatar de {{ user().fullName }}" class="w-4" />
+                        </div>
+                        } @else {
+                        <div>
+                            <img [src]="user().avatarUrl" alt="Avatar de {{ user().fullName }}"
+                                class="w-4 opacity-60" />
+                        </div>
+                        }
+                    </div>
+
+                    <!-- Nombre y rol -->
+                    <h2 class="text-lg font-bold">{{ user().fullName }}</h2>
+                    <p class="text-gray-600 font-medium">{{ user().description }}</p>
+
+                    <!-- Información de contacto -->
+                    <div class="mt-4 space-y-2">
+                        <div class="flex justify-center gap-2">
+                            <span class="font-semibold">📧 Email:</span>
+                            <span>{{ user().email }}</span>
+                        </div>
+                        <div class="flex justify-center gap-2">
+                            <span class="font-semibold">📞 Teléfono:</span>
+                            <span>{{ user().phone }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Botón de edición -->
+                    <div class="mt-6">
+                        <button class="btn btn-outline btn-primary w-full" (click)="toggleEditing()">
+                            ✏️ {{ isEditing ? 'Cancelar edición' : 'Editar perfil' }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulario de edición -->
+        <section class="w-full max-w-sm">
+            <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                    <form [formGroup]="form" (ngSubmit)="submitForm()" class="space-y-4">
+                        <!-- Nombre -->
+                        <label class="input w-full {{ f.fullName.invalid && f.fullName.touched ? 'input-error' : '' }}">
+                            <input type="text" formControlName="fullName" placeholder="Nombre completo" />
+                        </label>
+                        @if (f.fullName.invalid && f.fullName.touched) {
+                        <div class="text-error text-sm">
+                            @if (f.fullName.errors?.['required']) { <p>El nombre es obligatorio.</p> }
+                            @if (f.fullName.errors?.['minlength']) { <p>Mínimo 3 caracteres.</p> }
+                        </div>
+                        }
+
+                        <!-- Email -->
+                        <label class="input w-full {{ f.email.invalid && f.email.touched ? 'input-error' : '' }}">
+                            <input type="email" formControlName="email" placeholder="Correo electrónico" />
+                        </label>
+                        @if (f.email.invalid && f.email.touched) {
+                        <div class="text-error text-sm">
+                            @if (f.email.errors?.['required']) { <p>El correo es obligatorio.</p> }
+                            @if (f.email.errors?.['email']) { <p>Formato inválido.</p> }
+                        </div>
+                        }
+
+                        <!-- Teléfono -->
+                        <label class="input w-full {{ f.phone.invalid && f.phone.touched ? 'input-error' : '' }}">
+                            <input type="tel" formControlName="phone" placeholder="Teléfono" />
+                        </label>
+                        @if (f.phone.invalid && f.phone.touched) {
+                        <div class="text-error text-sm">
+                            @if (f.phone.errors?.['required']) { <p>El teléfono es obligatorio.</p> }
+                            @if (f.phone.errors?.['pattern']) { <p>Debe tener 10 dígitos numéricos.</p> }
+                        </div>
+                        }
+
+                        <!-- Rol -->
+                        <label
+                            class="input w-full {{ f.description.invalid && f.description.touched ? 'input-error' : '' }}">
+                            <input type="text" formControlName="description" placeholder="Rol o descripción" />
+                        </label>
+                        @if (f.description.invalid && f.description.touched) {
+                        <div class="text-error text-sm">
+                            @if (f.description.errors?.['required']) { <p>El rol es obligatorio.</p> }
+                        </div>
+                        }
+
+                        <!-- Avatar -->
+                        <input type="file" [disabled]="form.get('avatarUrl')?.disabled" (change)="updateAvatar($event)"
+                            class="file-input file-input-success w-full" />
+                        @if (form.value.avatarUrl) {
+                        <img [src]="form.value.avatarUrl" alt="Avatar preview"
+                            class="w-24 h-24 rounded-full mx-auto mt-2" />
+                        }
+
+                        <!-- Botón de envío -->
+                        <button type="submit" class="btn btn-primary w-full"
+                            [disabled]="isEditing || form.invalid || form.pristine">
+                            Guardar cambios
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

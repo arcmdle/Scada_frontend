@@ -1,0 +1,15 @@
+<fieldset class="border bg-base-200 border-base-300 rounded-box p-6 w-full max-w-6xl mx-auto shadow-md">
+    <legend class="text-lg font-bold px-3">Panel de Estado</legend>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-6">
+        <app-preview-panel-card icon="assets/mqtt-img.svg" status="success" title="MQTT" message="Actividad normal" />
+        <app-preview-panel-card icon="assets/sensor-card-img.svg" status="success" title="Sensor"
+            message="Actividad normal" />
+        <app-preview-panel-card icon="assets/spring-img.svg" status="success" title="Servidor"
+            message="Actividad normal" />
+        <app-preview-panel-card icon="assets/moto-bomba-img.png" title="Bomba" [status]="pumpStatus()"
+            [message]="pumpMessage()" />
+        <app-preview-panel-card icon="assets/electro-valv-img.png" title="Electrovalvula" [status]="valveStatus()"
+            [message]="valveMessage()" />
+    </div>
+</fieldset>

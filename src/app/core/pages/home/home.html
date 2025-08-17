@@ -1,0 +1,18 @@
+<div class="hero min-h-screen" style="background-image: url('assets/home-img.webp');">
+    <div class="hero-overlay"></div>
+    <div class="hero-content text-neutral-content text-center">
+        <div class="max-w-md">
+            <h1 class="mb-5 text-5xl font-bold">Sistema de Control Industrial</h1>
+            <p class="mb-5">
+                Sistema Scada para el monitoreo y control de variables en tiempo real realizado como proyecto para la
+                obtencion del titulo TSU en Electronica
+            </p>
+            @if (!user().loggedIn) {
+            <button routerLink='/login' class="btn btn-primary">Inicia sesión para acceder al panel</button>
+
+            }
+            <button routerLink='/about' class="btn btn-success m-4">Ver mas...</button>
+
+        </div>
+    </div>
+</div>
